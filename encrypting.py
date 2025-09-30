@@ -5,7 +5,7 @@ def encrypt_text_ascii126(text, key_decimal):
             encrypted += " "
         else:
             new_code = ord(ch) + key_decimal
-            if new_code > 126:  # wrap around
+            if new_code > 126:  
                 new_code = 32 + (new_code - 127)
             encrypted += chr(new_code)
     return encrypted
@@ -17,7 +17,7 @@ def decrypt_text_ascii126(encrypted, key_decimal):
             decrypted += " "
         else:
             new_code = ord(ch) - key_decimal
-            if new_code < 32:  # wrap around
+            if new_code < 32:  
                 new_code = 127 - (32 - new_code)
             decrypted += chr(new_code)
     return decrypted
@@ -57,7 +57,7 @@ this paper, we propose a solution to the double-spending problem using a peer-to
 timestamp server to generate computational proof of the chronological order of transactions. The
 system is secure as long as honest nodes collectively control more CPU power than any
 cooperating group of attacker nodes.'''
-binary_key = "01001011"  # binary
+binary_key = "01001011"  
 key_decimal = int(binary_key, 2)
 
 encrypted = encrypt_text_ascii126(text, key_decimal)
